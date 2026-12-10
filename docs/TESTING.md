@@ -36,6 +36,21 @@ An automatic test build (`-D TEST=1`) that plays every level with the
 developer "solve" and prints OK/BAD per level catches level and logic bugs
 without any key presses (see Pipe Panic, stronkie/Stronkies-Pipedream C64/src).
 
+## A scripted build: menus without a person
+For menu games that read keys through one routine (`get_input`), give that
+routine a `SCRIPT` build: `.if SCRIPT` it takes the next byte from a key list
+(`script .byte $31, K_DOWN, K_RET, ...`, PETSCII codes), waits ~25 frames, and
+falls back to the real keyboard at the 0. Then whole flows (new game, choosing,
+swapping, buying, playing a round) run in VICE by themselves:
+`64tass ... -D SCRIPT=2` and `c64shot.py build/script2.prg --at 26 --fast`.
+See Stronkie's Soccer Manager (stronkie/soccormanager C64/src/script.asm).
+
+## Testing game logic in py65
+Big logic (a season of a manager game, level checks) runs much faster in py65
+than in VICE: assemble with `--labels=x.lbl`, load the .prg into py65, call a
+routine by label with a return address of $f000 on the stack and step until
+PC = $f000. Routines that wait for the raster IRQ can't be called that way.
+
 ## Debugging tips
 - A game that drops to READY right after the intro: the intro hands over with the
   kernal IRQ running, so never `cli` (also not inside a routine like a music

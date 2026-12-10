@@ -3,9 +3,8 @@
 Mark's choice (10 Dec 2026): only the **easy ports** still to do. The World
 of Stronkie games, the hard ports and the "possible with cuts" ports are not
 on the list. Already done (C64 version in the game's repo, folder `C64/`):
-Stronkie's Clover Snake, Stronkie's Pipe Panic.
-In progress in other chats: Stronkie's Robot, Stronkie's Soccer Manager,
-Stronkie's Superpipes.
+Stronkie's Clover Snake, Stronkie's Pipe Panic, Stronkie's Soccer Manager.
+In progress in other chats: Stronkie's Robot, Stronkie's Superpipes.
 
 | Game | Amiga repo (C64 version goes in folder `C64/`) | Notes for the port |
 |---|---|---|

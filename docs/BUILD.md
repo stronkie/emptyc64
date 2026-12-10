@@ -6,6 +6,8 @@
 - Gaps between `*=` sections are filled with zeros (the cruncher packs them away).
 - Labels starting with `_` are local to the label above them - don't use them across routines or include files.
 - Strings: `.enc "screen"` gives screen codes for the upper/lower case font (`'a'` = $01, `'A'` = $41); the default encoding gives PETSCII (for kernal printing and file names - write file names in lowercase there, see below).
+- **Put `.enc "screen"` right after the includes at the top of `main.asm`**: with `-a` the default encoding is PETSCII, so texts before the first `.enc "screen"` come out as capitals in reverse on the upper/lower case font.
+- `--long-branch` lets 64tass turn a branch that is too far into a branch + jmp by itself (the template's build.sh uses it).
 - `-D NAME=value` sets a constant from the command line (`DEMO=1`, `VERSION="V0.3"`); declare defaults inside `.weak` ... `.endweak`.
 
 ## Project layout (from `templates/game`)

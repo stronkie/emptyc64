@@ -14,7 +14,7 @@ mkdir -p build
 python3 $TK/tools/make_music.py song.txt build/song_data.asm
 for KIND in full demo; do
   if [ $KIND = demo ]; then D=1; OUT=${NAME}_Demo; else D=0; OUT=${NAME}_${VERSION}; fi
-  64tass -C -a -q -D DEMO=$D -D "VERSION=\"$VERSION\"" -o build/$OUT.prg -L build/$OUT.lst main.asm
+  64tass -C -a -q --long-branch -D DEMO=$D -D "VERSION=\"$VERSION\"" -o build/$OUT.prg -L build/$OUT.lst main.asm
   python3 $TK/tools/crunch.py build/$OUT.prg build/${OUT}_packed.prg
   python3 $TK/tools/add_intro.py build/${OUT}_packed.prg build/$OUT.d64 \
           --title "$TITLE" --disk "$TITLE,ss" >/dev/null
