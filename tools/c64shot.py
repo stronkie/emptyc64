@@ -17,7 +17,7 @@ PAL = 985248
 def shot(image, secs, png, fast=False, extra=()):
     cmd = ["xvfb-run", "-a", "x64sc", "-default", "-sounddev", "dummy", "-warp",
            "-drive8type", "1541", "-autostart", image,
-           "-limitcycles", str(int(secs * PAL)), "-exitscreenshot", png]
+           "-limitcycles", str(int(secs * PAL)), "-exitscreenshot", png, "-jamaction", "1"]
     if fast:
         cmd[cmd.index("-autostart"):cmd.index("-autostart")] = ["+drive8truedrive", "-virtualdev8"]
     cmd[1:1] = []

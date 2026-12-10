@@ -22,6 +22,20 @@ xvfb-run -a x64sc -default -warp -sounddev dummy -drive8type 1541 \
 3. The demo disk boots into the demo, the full disk into the full game.
 4. Things the emulator can't press for you (joystick, CTRL+C=+D, M): read the code once more and tell Mark to try them on his real C64.
 
+Run one emulator at a time: several `c64shot.py` runs side by side can
+stall VICE (each gets its own Xvfb, but they still get in each other's way).
+A CPU JAM no longer stops VICE with a question: the run goes on and the
+screenshot is still taken.
+
+## A screenshot build for screens behind a key press
+The emulator cannot press keys or the joystick for you. Give the game a
+`SHOT` constant (`.weak SHOT = 0`) and, when it is set, jump straight to the
+screen you want to see (a level, the result box, the help page), then
+`64tass -D SHOT=3 ...` and `c64shot.py build/shot3.prg --at 9 --fast`.
+An automatic test build (`-D TEST=1`) that plays every level with the
+developer "solve" and prints OK/BAD per level catches level and logic bugs
+without any key presses (see Pipe Panic, stronkie/Stronkies-Pipedream C64/src).
+
 ## Debugging tips
 - A game that drops to READY right after the intro: the intro hands over with the
   kernal IRQ running, so never `cli` (also not inside a routine like a music
