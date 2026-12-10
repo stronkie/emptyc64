@@ -1,0 +1,19 @@
+; Stronkie Soft C64 intro jingle - original tune (Stronkie Soft, 2026)
+; C - Am - F - G - C, 125 BPM, about 9.6 seconds, plays once
+tempo 6
+voice1 pulse ad=09 sr=a6 pw=600
+voice2 saw   ad=08 sr=a8
+voice3 noise ad=04 sr=00
+
+v1: c4 2 e4 2 g4 2 c5 4 g4 2 e4 2 g4 2   | a4 2 c5 2 e5 4 d5 2 c5 2 b4 2 a4 2
+v1: f4 2 a4 2 c5 2 f5 4 e5 2 d5 2 c5 2   | b4 2 d5 2 g5 4 f5 2 d5 2 b4 2 g4 2
+v1: c5 12 r 4
+
+v2: c2 2 c3 2 c2 2 c3 2 c2 2 c3 2 c2 2 c3 2 | a1 2 a2 2 a1 2 a2 2 a1 2 a2 2 a1 2 a2 2
+v2: f1 2 f2 2 f1 2 f2 2 f1 2 f2 2 f1 2 f2 2 | g1 2 g2 2 g1 2 g2 2 g1 2 g2 2 g1 2 g2 2
+v2: c2 12 r 4
+
+v3: c1 2 c7 2 e5 2 c7 2 c1 2 c7 2 e5 2 c7 1 c7 1 | c1 2 c7 2 e5 2 c7 2 c1 2 c7 2 e5 2 c7 1 c7 1
+v3: c1 2 c7 2 e5 2 c7 2 c1 2 c7 2 e5 2 c7 1 c7 1 | c1 2 c7 2 e5 2 c7 2 e5 2 e5 2 e5 1 e5 1 e5 1 e5 1
+v3: c1 4 r 12
+end stop

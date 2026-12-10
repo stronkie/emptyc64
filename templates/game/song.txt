@@ -1,0 +1,11 @@
+; title music for the template game - replace it (see docs/MUSIC.md)
+; a short loop: Am - F - C - G, 120 BPM-ish
+tempo 7
+voice1 pulse ad=0a sr=96 pw=400
+voice2 saw   ad=08 sr=a8
+voice3 tri   ad=0a sr=00
+
+v1: a4 4 c5 4 e5 4 c5 4 | f4 4 a4 4 c5 4 a4 4 | e4 4 g4 4 c5 4 g4 4 | d4 4 g4 4 b4 4 g4 4
+v2: a2 8 a2 8           | f2 8 f2 8           | c2 8 c2 8           | g2 8 g2 8
+v3: a5 2 r 6 e5 2 r 6   | a5 2 r 6 c6 2 r 6   | g5 2 r 6 e5 2 r 6   | g5 2 r 6 b5 2 r 6
+end loop
