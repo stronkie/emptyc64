@@ -1,18 +1,18 @@
 # Amiga 500 games that get a C64 version
 
-Mark's choice (10 Dec 2026): only the **easy ports**. The World of Stronkie
-games and the very hard ports are not on the list.
+Mark's choice (10 Dec 2026): only the **easy ports** still to do. The World
+of Stronkie games, the hard ports and the "possible with cuts" ports are not
+on the list. Already done (C64 version in the game's repo, folder `C64/`):
+Stronkie's Clover Snake, Stronkie's Pipe Panic.
 
 | Game | Amiga repo (C64 version goes in folder `C64/`) | Notes for the port |
 |---|---|---|
 | Stronkie's Battleships | stronkie/battleships | turn-based; simpler animations |
 | Stronkie's Blocks | stronkie/blocks | classic C64 genre |
-| Stronkie's Clover Snake | stronkie/shakeit | the C64 Snake code (stronkie/C64-Snake-Game) is a starting point |
 | Stronkie's Slot Machine | stronkie/Stronkie-slotmachine-amiga-500 | character graphics for the reels, SID sounds |
 | Stronkie's Rummy Tiles | stronkie/rumicub | turn-based |
 | Stronkie's Tabletop Games | stronkie/tabletop | each game loaded from disk separately |
 | Stronkie's Darts | stronkie/darts | |
-| Stronkie's Pipe Panic | stronkie/Stronkies-Pipedream | tile puzzle |
 | Stronkie's Superpipes | stronkie/superpipes | |
 | Stronkie's Robot | stronkie/mrrobotclone | classic 8-bit platform genre |
 | Stronkie's Opoly | stronkie/stronkieopoly | board game |
