@@ -4,7 +4,8 @@ Mark's choice (10 Dec 2026): only the **easy ports** still to do. The World
 of Stronkie games, the hard ports and the "possible with cuts" ports are not
 on the list. Already done (C64 version in the game's repo, folder `C64/`):
 Stronkie's Clover Snake, Stronkie's Pipe Panic.
-In progress in other chats: Stronkie's Robot, Stronkie's Soccer Manager.
+In progress in other chats: Stronkie's Robot, Stronkie's Soccer Manager,
+Stronkie's Superpipes.
 
 | Game | Amiga repo (C64 version goes in folder `C64/`) | Notes for the port |
 |---|---|---|
@@ -14,7 +15,6 @@ In progress in other chats: Stronkie's Robot, Stronkie's Soccer Manager.
 | Stronkie's Rummy Tiles | stronkie/rumicub | turn-based |
 | Stronkie's Tabletop Games | stronkie/tabletop | each game loaded from disk separately |
 | Stronkie's Darts | stronkie/darts | |
-| Stronkie's Superpipes | stronkie/superpipes | |
 | Stronkie's Opoly | stronkie/stronkieopoly | board game |
 | Stronkie Soft Dev Tycoon | stronkie/Stronkie-Soft-Dev-Tycoon | menus and numbers |
 | Stronkie Station Tycoon | stronkie/amigaidle | idle game; the picture animations become pixel art |
