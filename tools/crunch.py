@@ -58,7 +58,7 @@ def verify(packed_prg, load, data, entry, high, max_steps=60_000_000):
     mpu.sp = 0xF0
     steps = 0
     prev = 0
-    while not (mpu.pc == entry and prev >= high):   # the jump out of the depacker
+    while not (mpu.pc == entry and (prev >= high or 0x100 <= prev < 0x110)):   # the jump out of the depacker (via the $0100 trampoline)
         prev = mpu.pc
         mpu.step()
         steps += 1
@@ -94,7 +94,8 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         pf = os.path.join(td, "packed.bin")
         open(pf, "wb").write(packed)
-        defs = {"PACKED": f'"{pf}"', "HIGH": "$c000", "OUTADDR": load,
+        defs = {"PACKED": f'"{pf}"', "HIGH": "$1000",  # (first pass: any address that fits)
+                "OUTADDR": load,
                 "ENTRY": entry, "FINAL01": num(a.final01)}
         tmp = os.path.join(td, "t.prg")
         assemble(defs, tmp)                       # first pass: find the sizes

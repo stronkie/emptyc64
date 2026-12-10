@@ -52,10 +52,19 @@ core    lda #<HIGH
         lda #>OUTADDR
         sta lz_dst+1
         jsr unlz
-        lda #FINAL01
+        ; the last steps run from $0100: this code may sit under a ROM
+        ; ($a000-$bfff, $e000-$ffff) that switching $01 brings back
+        ldx #tramp_end-tramp-1
+-       lda tramp,x
+        sta $0100,x
+        dex
+        bpl -
+        jmp $0100
+tramp   lda #FINAL01
         sta $01
         cli
         jmp ENTRY
+tramp_end
         .include "../lib/unlz.asm"
         .here
 blk_end

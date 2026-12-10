@@ -24,6 +24,8 @@ build/        everything generated (not in git)
 
 ## Crunching
 `tools/crunch.py game.prg game_packed.prg` - packs the whole program into a self-extracting .prg at `$0801`. It moves the packed data to the top of memory, depacks to the original address, sets `$01` to `$37` (change with `--final01`) and jumps to the SYS address (or `--entry $xxxx`). Every result is run on the py65 6502 emulator and compared byte for byte. If packing doesn't help (tiny programs), the file is kept as it is.
+Big programs (up to about $C000) work too: the depacker may then sit under the BASIC ROM, so its last steps
+(set `$01`, `cli`, jump) run from a small trampoline at `$0100`.
 
 For data the game loads itself (levels, pictures, chapters): `tools/c64lz.py pack in.bin out.lz` and `lib/unlz.asm` (set `lz_src`, `lz_dst`, `jsr unlz`).
 

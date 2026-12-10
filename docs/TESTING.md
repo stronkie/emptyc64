@@ -23,6 +23,12 @@ xvfb-run -a x64sc -default -warp -sounddev dummy -drive8type 1541 \
 4. Things the emulator can't press for you (joystick, CTRL+C=+D, M): read the code once more and tell Mark to try them on his real C64.
 
 ## Debugging tips
+- A game that drops to READY right after the intro: the intro hands over with the
+  kernal IRQ running, so never `cli` (also not inside a routine like a music
+  switch) before your own IRQ vector is set - use `php / sei ... plp` in helpers.
+- Find a crash without a screen: VICE's remote monitor (`-remotemonitor`, port 6510,
+  without `-warp`), `break <addr>`, then `r` and `m 01e0 01ff` (the stack) - or run the
+  unpacked .prg in py65 with the frame flag faked (see the Clover Snake C64 port).
 - Want a number on screen? Store it in screen RAM (`sta $0400`) and take a screenshot.
 - Kernal LOAD error codes (carry set, A): 4 = file not found (name! lowercase in c1541, PETSCII in `.text`), 5 = device not present.
 - `64tass -L file.lst` gives a listing with every address.

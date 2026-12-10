@@ -19,7 +19,7 @@ def shot(image, secs, png, fast=False, extra=()):
            "-drive8type", "1541", "-autostart", image,
            "-limitcycles", str(int(secs * PAL)), "-exitscreenshot", png]
     if fast:
-        cmd[cmd.index("-autostart"):cmd.index("-autostart")] = ["+truedrive", "-virtualdev8"]
+        cmd[cmd.index("-autostart"):cmd.index("-autostart")] = ["+drive8truedrive", "-virtualdev8"]
     cmd[1:1] = []
     cmd += list(extra)
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
