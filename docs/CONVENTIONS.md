@@ -2,7 +2,7 @@
 
 ## The machine
 - Target: **Commodore 64, PAL**, 64 KB, one SID, **1541 disk drive** (.d64), **joystick in port 2**. Mark tests on his real C64 and in VICE.
-- Write 6502 assembly (64tass). No extra hardware (no REU, no SuperCPU, no 2nd SID) unless Mark asks for an "Enhanced" edition - that goes on the same itch page as the normal game.
+- Write 6502 assembly (64tass). No extra hardware (no REU, no SuperCPU, no 2nd SID) unless Mark asks for an "Enhanced" edition - that goes on the same itch page as the normal C64 version. Every C64 version has its own C64 itch page, separate from the Amiga page.
 - Take the machine over cleanly (own raster IRQ, CIA timer IRQ off) and keep the kernal LOAD working if the game loads files from disk.
 
 ## Names and credits
