@@ -32,3 +32,20 @@ Existing SID tunes (.sid from HVSC, like the ones Mark used in Snake and
 The World of Stronkie) can be used instead: strip the 124-byte PSID header,
 load the rest at its load address, call init/play from the header, and give
 the composer's credit in the game and on itch.
+
+## More than one song (and sound effects on voice 3)
+`lib/music.asm` plays one song. For a game with a title tune, battle music,
+a victory and a defeat jingle, write each song with voices 1-2 only and run
+```
+tools/make_songs.py build/songs.asm music/title.txt music/battle.txt music/win.txt
+```
+It prefixes every song's tables (`sg_title_...`) and makes `song_tab`: song 0,
+1, 2 ... in the order given. The player's own tables become RAM; to switch,
+copy the song's 21 bytes to `mus_wave` and restart voices 1-2 without clearing
+voice 3 (see `song_select` / `music_init_23` in Stronkie's Battleships,
+stronkie/battleships `C64/src/main.asm`). A faster copy of a song (same notes,
+lower `tempo`) makes music that speeds up (the last ship in Battleships).
+Keep `music_vol` at 15 and turn the music down with lower sustain levels in
+the songs (`sr=7x`, `sr=6x`), so the effects on voice 3 stay loud: with
+`music_on = 0` the player writes volume 0, which silences the effects too, so
+switch the music off by not calling `music_play` (and gate voices 1-2 off).

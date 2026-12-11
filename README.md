@@ -49,6 +49,8 @@ paths work; the game's real home is its own GitHub repo.)
 | `tools/c64lz.py` | the packer itself (raw data in/out) |
 | `tools/c64gfx.py` | PNG -> multicolour bitmap (Koala), sprites; C64 palette; previews |
 | `tools/make_music.py` | text song -> data for `lib/music.asm` |
+| `tools/make_songs.py` | several songs in one game (title, battle, win...), voice 3 left for effects |
+| `tools/vicemon.py` | VICE remote monitor from a script: find where a program crashes |
 | `tools/add_intro.py` | puts the Stronkie Soft intro in front of a game on a .d64 |
 | `tools/c64shot.py` | runs a .d64/.prg in VICE without a screen and saves screenshots |
 | `intro/` | the Stronkie Soft C64 boot intro (logo, raster bars, scroller, SID jingle) - see `intro/README.md` |

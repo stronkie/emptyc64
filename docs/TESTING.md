@@ -61,3 +61,18 @@ PC = $f000. Routines that wait for the raster IRQ can't be called that way.
 - Want a number on screen? Store it in screen RAM (`sta $0400`) and take a screenshot.
 - Kernal LOAD error codes (carry set, A): 4 = file not found (name! lowercase in c1541, PETSCII in `.text`), 5 = device not present.
 - `64tass -L file.lst` gives a listing with every address.
+
+## Quick test of a .prg / finding a crash
+- `c64shot.py game.prg` autostarts a .prg from a temporary disk with the real
+  1541 (slow). Faster to check a build: crunch it, put it on a test .d64 with
+  `c1541` and take screenshots at load time + N seconds (Battleships
+  `C64/src/shot.sh`).
+- `tools/vicemon.py game.prg "sleep 5" "break fe66" "g 080d" "sleep 8" "chis 60"`
+  runs the program under VICE's remote monitor and prints the last
+  instructions before a BRK (the usual "drops to READY" crash). Two causes
+  found that way in Battleships: a routine ending in `rts` that was reached
+  with `jmp` from the start (the RTS pops garbage), and a print routine whose
+  row in Y was destroyed by a helper (it wrote over the code).
+- A scripted joystick (`-D SCRIPT=n`, a table of joystick bits + frames fed
+  into the input routine) plays menus, placing and aiming by itself:
+  Battleships `C64/src/test.asm`.
