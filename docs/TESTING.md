@@ -51,7 +51,24 @@ than in VICE: assemble with `--labels=x.lbl`, load the .prg into py65, call a
 routine by label with a return address of $f000 on the stack and step until
 PC = $f000. Routines that wait for the raster IRQ can't be called that way.
 
+## Menus in py65: tools/py65run.py
+`py65run.py` loads the unpacked .prg + the 64tass label file and calls routines by
+label (`g.call('do_week')`), reads/writes variables (`g.rd('money', 4)`), runs whole
+menus with a key list (`run_keys(g, 'develop_menu', [0x0d, 0x11, 0x0d])`: it answers
+`get_input` with the keys and makes `wait_frame` return at once; name `poll_input`
+for a main loop that polls) and gives the screen back as text (`screen_text`) or a
+PNG (`render`). No timing, seconds instead of minutes - good for checking every
+event, every screen and formulas against the Amiga version on random inputs (see
+Stronkie Soft Dev Tycoon, C64/tools). Kernal LOAD/SAVE can't run there (`stop=`).
+
 ## Debugging tips
+- A routine that keeps a value in X/Y across `jsr sfx` (or any helper): check the
+  helper keeps X/Y. In Dev Tycoon every menu key ran the first action because the
+  sound effect routine used X.
+- Something that runs every frame from `wait_frame` (an office animation) must save
+  the print position and the temporaries it shares with the screens, or a wait in
+  the middle of a screen hangs or prints in the wrong place.
+- Zero page after RUN is not empty (BASIC left values there): clear $02-$7f at start.
 - A game that drops to READY right after the intro: the intro hands over with the
   kernal IRQ running, so never `cli` (also not inside a routine like a music
   switch) before your own IRQ vector is set - use `php / sei ... plp` in helpers.

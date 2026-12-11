@@ -52,6 +52,7 @@ paths work; the game's real home is its own GitHub repo.)
 | `tools/make_songs.py` | several songs in one game (title, battle, win...), voice 3 left for effects |
 | `tools/vicemon.py` | VICE remote monitor from a script: find where a program crashes |
 | `tools/add_intro.py` | puts the Stronkie Soft intro in front of a game on a .d64 |
+| `tools/py65run.py` | runs routines / whole menus of a game in py65 with a key list; the screen as text or PNG |
 | `tools/c64shot.py` | runs a .d64/.prg in VICE without a screen and saves screenshots |
 | `intro/` | the Stronkie Soft C64 boot intro (logo, raster bars, scroller, SID jingle) - see `intro/README.md` |
 | `templates/game/` | a working game skeleton: title screen, version, credits, music, dev mode, demo build, intro |

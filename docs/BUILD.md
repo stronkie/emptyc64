@@ -26,6 +26,10 @@ build/        everything generated (not in git)
 
 ## Crunching
 `tools/crunch.py game.prg game_packed.prg` - packs the whole program into a self-extracting .prg at `$0801`. It moves the packed data to the top of memory, depacks to the original address, sets `$01` to `$37` (change with `--final01`) and jumps to the SYS address (or `--entry $xxxx`). Every result is run on the py65 6502 emulator and compared byte for byte. If packing doesn't help (tiny programs), the file is kept as it is.
+Bigger than $C000: the depacker runs with `$01 = $34` (all RAM), so a program can also have data at
+`$D000-$DFFF` (under the I/O: read it with a short `sei / $01 = $34 / lda / $01 = $36 / cli`) and sprites
+at `$E000+` (the VIC sees RAM there in bank 3), with the gap at `$C000-$CFFF` used at run time
+(screen, state, charset). Stronkie Soft Dev Tycoon (56 KB, 147 blocks) works like that.
 Big programs (up to about $C000) work too: the depacker may then sit under the BASIC ROM, so its last steps
 (set `$01`, `cli`, jump) run from a small trampoline at `$0100`.
 
