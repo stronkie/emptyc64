@@ -3,9 +3,10 @@
 Mark's choice (10 Dec 2026): only the **easy ports**. The World of Stronkie
 games, the hard ports and the "possible with cuts" ports are not on the list.
 
-Already ported and on itch (11 Dec 2026): Stronkie's Clover Snake, Pipe Panic,
-Soccer Manager, Battleships, Rummy Tiles, Robot, Superpipes and Stronkie Soft
-Dev Tycoon (C64 version in the game's repo, folder `C64/`).
+Already ported and on itch, each on its own C64 page (11 Dec 2026):
+Stronkie's Clover Snake, Pipe Panic, Soccer Manager, Battleships, Rummy Tiles,
+Robot, Superpipes, Tabletop Games and Stronkie Soft Dev Tycoon (C64 version in
+the game's repo, folder `C64/`).
 
 Still to do:
 
@@ -13,7 +14,6 @@ Still to do:
 |---|---|---|
 | Stronkie's Blocks | stronkie/blocks | classic C64 genre |
 | Stronkie's Slot Machine | stronkie/Stronkie-slotmachine-amiga-500 | character graphics for the reels, SID sounds |
-| Stronkie's Tabletop Games | stronkie/tabletop | each game loaded from disk separately |
 | Stronkie's Darts | stronkie/darts | |
 | Stronkie's Opoly | stronkie/stronkieopoly | board game |
 | Stronkie Station Tycoon | stronkie/amigaidle | idle game; the picture animations become pixel art |
