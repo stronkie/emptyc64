@@ -1,22 +1,21 @@
 # Amiga 500 games that get a C64 version
 
-Mark's choice (10 Dec 2026): only the **easy ports** still to do. The World
-of Stronkie games, the hard ports and the "possible with cuts" ports are not
-on the list. Already done (C64 version in the game's repo, folder `C64/`):
-Stronkie's Clover Snake, Stronkie's Pipe Panic, Stronkie's Soccer Manager,
-Stronkie's Battleships (V0.9, 11 Dec 2026), Stronkie Soft Dev Tycoon (V0.1, 11 Dec 2026).
-In progress in other chats: Stronkie's Robot, Stronkie's Superpipes.
+Mark's choice (10 Dec 2026): only the **easy ports**. The World of Stronkie
+games, the hard ports and the "possible with cuts" ports are not on the list.
+
+Already ported and on itch (11 Dec 2026): Stronkie's Clover Snake, Pipe Panic,
+Soccer Manager, Battleships, Rummy Tiles, Robot, Superpipes and Stronkie Soft
+Dev Tycoon (C64 version in the game's repo, folder `C64/`).
+
+Still to do:
 
 | Game | Amiga repo (C64 version goes in folder `C64/`) | Notes for the port |
 |---|---|---|
-| Stronkie's Battleships | stronkie/battleships | turn-based; simpler animations |
 | Stronkie's Blocks | stronkie/blocks | classic C64 genre |
 | Stronkie's Slot Machine | stronkie/Stronkie-slotmachine-amiga-500 | character graphics for the reels, SID sounds |
-| Stronkie's Rummy Tiles | stronkie/rumicub | turn-based |
 | Stronkie's Tabletop Games | stronkie/tabletop | each game loaded from disk separately |
 | Stronkie's Darts | stronkie/darts | |
 | Stronkie's Opoly | stronkie/stronkieopoly | board game |
-| Stronkie Soft Dev Tycoon | stronkie/Stronkie-Soft-Dev-Tycoon | menus and numbers |
 | Stronkie Station Tycoon | stronkie/amigaidle | idle game; the picture animations become pixel art |
 | Ghost Zappers: Tycoon | stronkie/GhostZapperTycoonAmiga | smaller screens |
 
