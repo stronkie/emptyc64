@@ -29,12 +29,14 @@ def list_disk(d64):
     out = c1541(d64, "-list")
     header, files = None, []
     for line in out.splitlines():
-        m = re.match(r'\s*(\d+)\s+"(.*?)"\s+(\w+)\s*$', line)
-        if not m:
-            continue
         if header is None:
-            header = (m.group(2).rstrip(), m.group(3))
-        else:
+            # header line: 0 "disk name       " id 2a
+            m = re.match(r'\s*0\s+"(.*?)"\s+(\S+)', line)
+            if m:
+                header = (m.group(1).rstrip(), m.group(2))
+            continue
+        m = re.match(r'\s*(\d+)\s+"(.*?)"\s+(\w+)<?\s*$', line)
+        if m:
             files.append((m.group(2), m.group(3).rstrip("<").lower()))
     return header, files
 
