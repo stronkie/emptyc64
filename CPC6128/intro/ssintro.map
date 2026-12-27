@@ -1,0 +1,289 @@
+ASxxxx Linker V03.00 + NoICE + sdld,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000000  .__.ABS.                           
+     00000000  l__BSEG                         
+     00000000  l__BSS                          
+     00000000  l__CABS                         
+     00000000  l__DABS                         
+     00000000  l__GSINIT                       
+     00000000  l__HEADER                       
+     00000000  l__HEAP                         
+     00000000  s__CABS                         
+     00000000  s__DABS                         
+     00000000  s__HEADER                       
+     00000001  l__GSFINAL                      
+     0000000A  l__INITIALIZED                  
+     0000000A  l__INITIALIZER                  
+     00000100  s__CODE                         
+     00000221  l__HOME                         
+     000024AF  l__CODE                         
+     000025AF  s__HOME                         
+     000027D0  s__INITIALIZER                  
+     000027DA  s__GSFINAL                      
+     000027DA  s__GSINIT                       
+     000027DB  s__DATA                         
+     00002BCC  l__DATA                         
+     000053A7  s__INITIALIZED                  
+     000053B1  s__BSEG                         
+     000053B1  s__BSS                          
+     000053B1  s__HEAP                         
+ASxxxx Linker V03.00 + NoICE + sdld,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000100    000024AF =        9391. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000100  start                              crt0
+     000001AA  _fw_off                            crt0
+     000001BD  _fw_on                             crt0
+     000002B3  _vsync                             crt0
+     000002BE  _wait300                           crt0
+     000002C0  _setcrtc_r7                        crt0
+     00000303  _blit                              crt0
+     0000032D  _grab                              crt0
+     00000355  _blitm                             crt0
+     0000038C  _fillb                             crt0
+     000003C3  _tile                              crt0
+     000003E4  _tilemap8                          crt0
+     0000042E  _putg1                             crt0
+     00000490  _putg0                             crt0
+     000004F4  _pen0tab                           crt0
+     00000504  _bank                              crt0
+     00000513  _bankcopy                          crt0
+     00000531  _unzx0bank                         crt0
+     00000550  _unzx0                             crt0
+     000005A1  _fload_                            crt0
+     000005D6  _fsave_                            crt0
+     0000062B  _fwinks_                           crt0
+     0000064E  _rnd                               crt0
+     00000690  _mus_play                          crt0
+     000006E1  _mus_stop                          crt0
+     000006EE  _sfx_                              crt0
+     00000925  _in                                util
+     00000B11  _waitf                             util
+     00000B1D  _nokeys                            util
+     00000B2D  _waitkey                           util
+     00000B50  _wait_or_key                       util
+     00000B6D  _ch                                util
+     00000BC6  _txt                               util
+     00000BEF  _txtw                              util
+     00000C48  _ctr                               util
+     00000C61  _ntoa_                             util
+     00000DC6  _num                               util
+     00000DF0  _num0                              util
+     00000E1A  _lnum                              util
+     00000E49  _penb                              util
+     00000E92  _cls                               util
+     00000EAA  _fill                              util
+     00000EEF  _frm                               util
+     00000FF3  _setpal                            util
+     000010F3  _mode                              util
+     0000112C  _black                             util
+     00001228  _fadein                            util
+     00001242  _fadeout                           util
+     00001262  _rn                                util
+     000012C0  _save                              util
+ASxxxx Linker V03.00 + NoICE + sdld,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000100    000024AF =        9391. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000012E3  _load                              util
+     000012F9  _music_key                         util
+     00001302  _devkey                            util
+     00001377  _setpal4                           util
+     000013D2  _split                             util
+     0000140A  _pic                               util
+     00001496  _menu                              util
+     000015DF  _ask                               util
+     00001696  _initials                          util
+     00001861  _S_click                           util
+     0000186A  _S_ok                              util
+     0000187B  _S_bad                             util
+     00001884  _S_bloop                           util
+     0000188D  _S_ding                            util
+     00001896  _S_boom                            util
+     000018A7  _S_win                             util
+     000018C8  _S_lose                            util
+     000018E1  _S_up                              util
+     00001902  _S_drop                            util
+     0000190B  _S_splash                          util
+     00001914  _S_whistle                         util
+     00001925  _font4                             font4
+     00001B25  _go                                ssintro
+     00001B38  _skip                              ssintro
+     00001B4B  _rain                              ssintro
+     00001B57  _wave                              ssintro
+     00001B67  _main                              ssintro
+     000020FA  ___str_0                           ssintro
+     0000211F  ___str_1                           ssintro
+     00002146  ___str_2                           ssintro
+     00002164  _logo_z                            data
+     00002296  _logo_ink                          data
+     0000229D  _logo_n                            data
+     0000229E  _logo_w                            data
+     0000229F  _logo_h                            data
+     000022A0  _loader                            data
+     0000236A  _loader_n                          data
+     0000236C  _jingle_e1                         data
+     000023C7  _jingle_s1                         data
+     00002404  _jingle_e2                         data
+     0000245F  _jingle_s2                         data
+     000024A4  _jingle_e3                         data
+     000024AA  _jingle_s3                         data
+     000024F9  _jingle                            data
+     00002506  __divuchar                         
+     00002508  __divu8                            
+     0000250B  __divu16                           
+     0000250B  __divuint                          
+     0000253A  __mulint                           
+     0000253C  __mul16                            
+     00002551  ___sdcc_enter_ix                   
+ASxxxx Linker V03.00 + NoICE + sdld,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00000100    000024AF =        9391. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000255B  __modschar                         
+     00002563  __modsint                          
+     00002569  __moduchar                         
+     00002570  __moduint                          
+     00002575  __divschar                         
+     00002577  __div8                             
+     0000257B  __div_signexte                     
+     0000257F  __div16                            
+     0000257F  __divsint                          
+     000025A5  __get_remainder                    
+ASxxxx Linker V03.00 + NoICE + sdld,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HOME                               000025AF    00000221 =         545. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000025AF  __modslong                         _modslong
+     00002637  __modulong                         _modulong
+     000026C6  __divslong                         _divslong
+     00002756  __divulong                         _divulong
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZER                        000027D0    0000000A =          10. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_GSFINAL                            000027DA    00000001 =           1. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 8.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_DATA                               000027DB    00002BCC =       11212. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000027DB  _frame                             crt0
+     000027DD  _keymap                            crt0
+     000027E8  _bpal                              crt0
+     0000283D  _bsplit                            crt0
+     0000283E  _bdelay                            crt0
+     00002841  _ink                               crt0
+     00002842  _paper                             crt0
+     00002843  _seed                              crt0
+     00002845  _fwi                               crt0
+     00002856  _fwi_n                             crt0
+     00002858  _fio_name                          crt0
+     00002868  _fio_len                           crt0
+     00002869  _fio_addr                          crt0
+     0000286B  _fio_size                          crt0
+     000028A9  _font8                             crt0
+     00002BA9  _joy                               util
+     00002BAA  _hit                               util
+     00002BAB  _key                               util
+     00002BAC  _dev                               util
+     00002BEA  _typing                            util
+     00002BEB  _picbank                           util
+     0000336C  _buf                               ssintro
+     00005374  _pal0                              ssintro
+     00005385  _pal1                              ssintro
+     0000538A  _sx                                ssintro
+     00005398  _sy                                ssintro
+     000053A6  _main_ly_327680_97                 ssintro
+ASxxxx Linker V03.00 + NoICE + sdld,  page 9.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZED                        000053A7    0000000A =          10. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000053A7  _bmode                             crt0
+     000053AC  _bpens                             crt0
+     000053AD  _kbd_on                            crt0
+     000053AE  _mus_on                            crt0
+     000053AF  _music_vol                         crt0
+     000053B0  _tmode                             util
+ASxxxx Linker V03.00 + NoICE + sdld,  page 10.
+
+Files Linked                              [ module(s) ]
+
+/tmp/tmp.lQDshdgHp3/crt0.rel              [ crt0 ]
+/tmp/tmp.lQDshdgHp3/util.rel              [ util ]
+/tmp/tmp.lQDshdgHp3/font4.rel             [ font4 ]
+/tmp/tmp.lQDshdgHp3/ssintro.rel           [ ssintro ]
+/tmp/tmp.lQDshdgHp3/data.rel              [ data ]
+
+
+Libraries Linked                          [ object file ]
+
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ divunsigned.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ mul.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ _modslong.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ _modulong.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ _divslong.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ _divulong.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ crtenter.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ modsigned.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ modunsigned.rel ]
+/usr/bin/../share/sdcc/lib/z80/z80.lib    [ divsigned.rel ]
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 11.
+
+User Base Address Definitions
+
+_CODE = 0x0100
+_DATA = 0x0000
+
+

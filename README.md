@@ -60,3 +60,7 @@ paths work; the game's real home is its own GitHub repo.)
 
 Keep this repo up to date: when a chat improves a tool, copy it back here,
 push, and refresh `c64-toolkit.zip` in `Downloads\Stronkie Soft\Tools for Claude`.
+
+## Amstrad CPC 6128
+
+The toolkit for CPC 6128 games (with its own Stronkie Soft intro) is in the folder `CPC6128/`: start with `CPC6128/README.md`.
