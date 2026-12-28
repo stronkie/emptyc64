@@ -59,6 +59,13 @@ def emit(name,song):
     o+=f"const struct {{const u8*p[6];u8 loop;}} {name}={{{{{','.join(f'{name}_s{v},{name}_e{v}' for v in(1,2,3))}}},{loop}}};\n"
     tot=[sum(f for _,f in seq[v]) for v in(1,2,3)]
     print(name,'frames per voice',tot,'bytes',o.count(',')); return o
+def blob(song):
+    '''one block for the extra 64K: 6 offsets, loop, envelopes and notes. C: unzx0bank(b,a,buf); add buf to the 6 words; mus_play(buf)'''
+    loop,inst,seq=song; d=b''; p=[]
+    for v in(1,2,3):
+        i=inst.get(v,dict(wave='pulse',ad=9,sr=0))
+        for x in([x for n in seq[v] for x in n] or [0,250])+[255],env(i['ad'],i['sr'],i['wave']=='noise'): p.append(13+len(d)); d+=bytes(int(q)&255 for q in x)
+    return b''.join(bytes([x&255,x>>8]) for x in p)+bytes([int(loop)])+d
 if __name__=='__main__':
     o='#include "cpc.h"\n'
     for a in sys.argv[2:]:

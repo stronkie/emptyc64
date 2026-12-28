@@ -272,6 +272,17 @@ keyscan:
 	in	a,(c)
 	cpl
 	ld	(hl),a
+	ld	d,a			; remember it for in(): a short tap is not lost when the game is busy
+	push	hl
+	ld	a,l
+	add	a,#10
+	ld	l,a
+	jr	nc,2$
+	inc	h
+2$:	ld	a,(hl)
+	or	d
+	ld	(hl),a
+	pop	hl
 	inc	hl
 	inc	c
 	dec	e
@@ -432,7 +443,12 @@ _blitm::				; mode 0 sprite, pen 0 see-through
 _fillb::				; fillb(x,y,w,h,byte)
 	push	ix
 	call	args5
-	ld	a,(bh)
+	ld	a,(bw)			; nothing to fill: a bar of 0 wide
+	or	a
+	jr	nz,4$
+	pop	ix
+	ret
+4$:	ld	a,(bh)
 	.db	0xDD,0x67	; ld	ixh,a
 1$:	push	hl
 	ld	a,(bw)
@@ -447,6 +463,144 @@ _fillb::				; fillb(x,y,w,h,byte)
 	jr	nz,1$
 	pop	ix
 	ret
+
+;; ------------------------------------------------------------------
+;; moving sprites without flicker: a clean copy of the whole screen waits in an extra bank (_bgbank, normally 4).
+;; the sprite data may not be in &4000-&7FFF: give the file with the sprites first to cc.sh
+;; ------------------------------------------------------------------
+bgon:	ld	bc,(bw)			; our variables may lie under the window: sizes in fixed memory
+	ld	(0xA102),bc
+	ld	a,(_sprm)
+	ld	(0xA104),a
+	ld	a,(_bgbank)
+	jp	setbank
+_sprbg::				; sprbg(x,y,w,h,ptr): clean background + sprite (pen 0 see-through) in one pass
+	push	ix
+	call	args5
+	push	hl
+	call	bgon
+	pop	hl
+	ld	a,(0xA103)
+	.db	0xDD,0x67	; ld	ixh,a
+	ld	a,(0xA104)
+	or	a
+	jr	nz,11$
+1$:	push	hl
+	ld	a,(0xA102)
+	.db	0xDD,0x6F	; ld	ixl,a
+3$:	ld	a,(de)
+	inc	de
+	or	a
+	jr	z,4$
+	ld	c,a
+	ld	b,#0xA0
+	ld	a,(bc)
+	res	7,h
+	and	(hl)
+	or	c
+	set	7,h
+	ld	(hl),a
+	inc	hl
+	.db	0xDD,0x2D	; dec	ixl
+	jr	nz,3$
+	jr	5$
+4$:	res	7,h
+	ld	a,(hl)
+	set	7,h
+	ld	(hl),a
+	inc	hl
+	.db	0xDD,0x2D	; dec	ixl
+	jr	nz,3$
+5$:	pop	hl
+	NEXTLINE 2$
+	.db	0xDD,0x25	; dec	ixh
+	jr	nz,1$
+	jr	bgx
+11$:	push	hl			; mask + byte
+	ld	a,(0xA102)
+	ld	b,a
+13$:	ld	a,(de)
+	inc	de
+	res	7,h
+	and	(hl)
+	set	7,h
+	ld	c,a
+	ld	a,(de)
+	inc	de
+	or	c
+	ld	(hl),a
+	inc	hl
+	djnz	13$
+	pop	hl
+	NEXTLINE 12$
+	.db	0xDD,0x25	; dec	ixh
+	jr	nz,11$
+bgx:	pop	ix
+	xor	a
+	jp	setbank
+_clean::				; clean(x,y,w,h): background back on the screen
+	push	ix
+	call	args5
+	push	hl
+	call	bgon
+	pop	hl
+	ld	a,(0xA103)
+	.db	0xDD,0x67	; ld	ixh,a
+1$:	push	hl
+	ld	d,h
+	ld	e,l
+	res	7,h
+	ld	a,(0xA102)
+	ld	c,a
+	ld	b,#0
+	ldir
+	pop	hl
+	NEXTLINE 2$
+	.db	0xDD,0x25	; dec	ixh
+	jr	nz,1$
+	jr	bgx
+_tobg::					; tobg(x,y,w,h): this part of the screen becomes background
+	push	ix
+	call	args5
+	push	hl
+	call	bgon
+	pop	hl
+	ld	a,(0xA103)
+	.db	0xDD,0x67	; ld	ixh,a
+1$:	push	hl
+	ld	d,h
+	ld	e,l
+	res	7,d
+	ld	a,(0xA102)
+	ld	c,a
+	ld	b,#0
+	ldir
+	pop	hl
+	NEXTLINE 2$
+	.db	0xDD,0x25	; dec	ixh
+	jr	nz,1$
+	jp	bgx
+_blitbg::				; blitbg(x,y,w,h,ptr): draw in the background only (then clean() shows it)
+	push	ix
+	call	args5
+	push	hl
+	call	bgon
+	pop	hl
+	ld	a,(0xA103)
+	.db	0xDD,0x67	; ld	ixh,a
+1$:	push	hl
+	res	7,h
+	ex	de,hl
+	ld	a,(0xA102)
+	ld	c,a
+	ld	b,#0
+	ldir
+	ex	de,hl
+	pop	hl
+	NEXTLINE 2$
+	.db	0xDD,0x25	; dec	ixh
+	jr	nz,1$
+	jp	bgx
 
 chaddr:					; E=col 0-39, D=row 0-24 -> HL
 	ld	a,d
@@ -1224,6 +1378,7 @@ noisemix: .db	0x09,0x12,0x24
 	.area	_DATA
 _frame::	.ds	2
 _keymap::	.ds	10
+_keyacc::	.ds	10		; must stay behind keymap
 _intn::
 intn:		.ds	1
 _bpal::		.ds	85
@@ -1234,6 +1389,8 @@ bh:		.ds	1
 _ink::		.ds	1
 _paper::	.ds	1
 _seed::		.ds	2
+_bgbank::	.ds	1
+_sprm::	.ds	1		; 1 = sprite data are pairs mask, byte (any screen mode)
 _fwi::		.ds	17
 _fwi_n::	.ds	2
 _fio_name::	.ds	16

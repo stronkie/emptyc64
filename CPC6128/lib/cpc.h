@@ -14,6 +14,11 @@ void blit(u8 xb,u8 y,u8 wb,u8 h,const void*p) A0;      /* x,w in bytes; y,h in l
 void blitm(u8 xb,u8 y,u8 wb,u8 h,const void*p) A0;     /* mode 0, pen 0 see-through */
 void grab(u8 xb,u8 y,u8 wb,u8 h,void*p) A0;
 void fillb(u8 xb,u8 y,u8 wb,u8 h,u8 v) A0;
+/* flicker-free sprites: clean copy of the screen in bank bgbank (set it to 4-6), see docs/LIBRARY.md */
+extern u8 bgbank; void sprbg(u8 xb,u8 y,u8 wb,u8 h,const void*p) A0; void clean(u8 xb,u8 y,u8 wb,u8 h) A0;
+void tobg(u8 xb,u8 y,u8 wb,u8 h) A0; void blitbg(u8 xb,u8 y,u8 wb,u8 h,const void*p) A0;
+extern u8 sprm; /* 1: sprbg()/sput() data = pairs mask, byte (mode 1 sprites) */
+struct sp{ u8 x,y,w,h,on; }; void sput(struct sp*s,u8 xb,u8 y,const void*p); void soff(struct sp*s);  /* set w,h first; on = 0 */
 void tile(u8 col,u8 row,const u8*t) A0;                /* 16 bytes, col 0-39 row 0-24 */
 void tilemap8(const u8*map,const u8*tiles,u8 col,u8 row,u8 w,u8 h) A0;
 void putg1(u8 col,u8 row,const u8*g) A0; void putg0(u8 col,u8 row,const u8*g) A0;

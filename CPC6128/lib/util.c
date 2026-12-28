@@ -1,15 +1,15 @@
 #include "cpc.h"
 u8 joy,hit,key,dev,tmode=1;
 static u8 rep,lastj,old[10];
-static u8 fwpal[17];
+static u8 fwpal[17]; extern volatile u8 keyacc[10];
 extern const u8 font4[];
 static const u8 hw[27]={0x54,0x44,0x55,0x5C,0x58,0x5D,0x4C,0x45,0x4D,0x56,0x46,0x57,0x5E,0x40,0x5F,0x4E,0x47,0x4F,0x52,0x42,0x53,0x5A,0x59,0x5B,0x4A,0x43,0x4B};
 static const u8 kt[80]={0,0,0,K_F(9),K_F(6),K_F(3),13,'.', 0,0,K_F(7),K_F(8),K_F(5),K_F(1),K_F(2),K_F(0), 0,'[',13,']',K_F(4),0,'\\',0, '^','-','@','P',';',':','/','.',
  '0','9','O','I','L','K','M',',', '8','7','U','Y','H','J','N',' ', '6','5','R','T','G','F','B','V', '4','3','E','W','S','D','C','X',
  '1','2',27,'Q',9,'A',0,'Z', 0,0,0,0,0,0,0,8};
 void in(void){
- u8 i,b,m,n; vsync(); key=0;
- for(i=0;i!=10;i++){ n=keymap[i]; b=n&~old[i]; old[i]=n;
+ u8 i,b,m,n,z; static u8 lt; vsync(); key=0; z=(u8)frame-lt>2; lt=(u8)frame;   /* z: the game was busy, look at the taps of the last frames too */
+ for(i=0;i!=10;i++){ n=keymap[i]; if(z) keymap[i]=n|=keyacc[i]; keyacc[i]=0; b=n&~old[i]; old[i]=n;
   if(b) for(m=0;m!=8;m++) if(b&(1<<m)){ u8 c=kt[(u8)((i<<3)+m)]; if(c) key=c; } }
  joy=keymap[9]&15; if(keymap[9]&32) joy|=J_FIRE; if(keymap[9]&16) joy|=J_FIRE2;
  n=keymap[0]; if(n&1) joy|=J_UP; if(n&4) joy|=J_DOWN; if(n&2) joy|=J_RIGHT; if(keymap[1]&1) joy|=J_LEFT;
@@ -74,6 +74,13 @@ u8 save(const char*n,void*p,u16 len){ u8 r; setname(n); fio_addr=p; fio_size=len
 u8 load(const char*n,void*p){ u8 r; setname(n); fio_addr=p; on(); r=fload_(); fw_off(); return r; }
 void chain(const char*n){ setname(n); on(); chain_(); }
 
+void soff(struct sp*s){ if(s->on){ s->on=0; clean(s->x,s->y,s->w,s->h); } }
+void sput(struct sp*s,u8 x,u8 y,const void*p){ u8 ox=s->x,oy=s->y,w=s->w,h=s->h,d; sprbg(x,y,w,h,p);
+ if(s->on&&(ox!=x||oy!=y)){
+  if(ox<x){ d=x-ox; clean(ox,oy,d<w?d:w,h); } else if(ox>x){ d=ox-x; if(d<w) clean(x+w,oy,d,h); else clean(ox,oy,w,h); }
+  if(oy<y){ d=y-oy; clean(ox,oy,w,d<h?d:h); } else if(oy>y){ d=oy-y; if(d<h) clean(ox,y+h,w,d); else clean(ox,oy,w,h); } }
+ s->x=x; s->y=y; s->on=1; }
+
 u8 typing,picbank;
 void music_key(void){ mus_on^=1; }
 void devkey(void){ dev^=1; { u8 i=ink,p=paper,t=tmode; tmode=bmode[0]; ink=tmode?1:0; paper=0; if(!tmode) paper=1; txt(37,0,dev?"DEV":"   "); ink=i; paper=p; tmode=t; } }
@@ -82,6 +89,7 @@ void split(u8 a,u8 b,u8 c,u8 d,u8 e){ bmode[0]=a;bmode[1]=b;bmode[2]=c;bmode[3]=
 void pic(const void*z,const u8*p0,const u8*p1){
  u8 b; mode(0); if(picbank) unzx0bank(picbank,z,(void*)0xC000); else unzx0(z,(void*)0xC000); fillb(0,136,80,64,0); split(0,0,0,1,1); tmode=1; ink=1; paper=0;
  for(b=0;b!=3;b++) setpal(b,p0); setpal4(3,p1); setpal4(4,p1); lastpal=0; }
+#ifndef NO_MENU
 u8 menu(u8 x,u8 y,const void*items,u8 n,u8 s){
  const char**it=(const char**)items;
  u8 i,d=1; nokeys();
@@ -90,11 +98,15 @@ u8 menu(u8 x,u8 y,const void*items,u8 n,u8 s){
   in(); if(!(frame&127)) rnd();
   if((hit&J_UP)&&s){ s--; d=1; sfx(S_click); } if((hit&J_DOWN)&&s<n-1){ s++; d=1; sfx(S_click); }
   if(hit&J_FIRE){ sfx(S_ok); return s; } if(key==27) return 255; if(d) seed+=frame; } }
+#endif
+#ifndef NO_ASK
 static void part_(u8 put){ u8 i; u8*m=(u8*)0x7880; for(i=0;i!=48;i+=12,m+=480){ if(put){ bankcopy(7,m,bbuf,480); blit(20,80+i,40,12,bbuf); } else { grab(20,80+i,40,12,bbuf); bankcopy(7,bbuf,m,480); } } }
 u8 ask(const char*q){                 /* the picture under the box waits in bank 7, &7880-&7FFF (keep that free) */
  u8 r,oi=ink,op=paper; part_(0); frm(10,10,20,6,1,0); ink=1; paper=0; ctr(12,q); ctr(14,"Y = YES   N = NO"); nokeys();
  for(;;){ in(); if(key=='Y'||(hit&J_FIRE)){r=1;break;} if(key=='N'||key==27||(hit&J_FIRE2)){r=0;break;} }
  part_(1); ink=oi; paper=op; nokeys(); return r; }
+#endif
+#ifndef NO_INITIALS
 void initials(u8 x,u8 y,char*s,u8 n){
  u8 i=0,k; for(k=0;k!=n;k++) if(!s[k]) s[k]='A'; s[n]=0; nokeys(); typing=1;
  for(;;){ for(k=0;k!=n;k++){ ink=(k==i)?3:1; ch(x+k,y,s[k]); }
@@ -104,6 +116,7 @@ void initials(u8 x,u8 y,char*s,u8 n){
   if(key==8){ s[i]=' '; if(i) i--; }
   if(key==13||((hit&J_FIRE)&&key!=' ')){ if(key!=13&&i<n-1){ i++; sfx(S_click); } else break; } }
  typing=0; ink=1; nokeys(); }
+#endif
 const u8 S_click[]={SEG(2,300,0,160,60,0),END};
 const u8 S_ok[]={SEG(3,300,0,200,20,0),SEG(4,200,0,200,30,0),END};
 const u8 S_bad[]={SEG(8,900,20,220,15,0),END};

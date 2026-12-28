@@ -65,23 +65,24 @@ def stamp(a,text,x,y,pen,vs=2,bg=None):
     return a
 class Banks:
     """data for the extra 64K: b.add('tiles',bytes); b.write('build/game') -> game.b4.. + banks.h (NAME_B bank, NAME_A address)"""
-    def __init__(s): s.b=[b'',b'',b'',b'']; s.h=[]
+    def __init__(s,reserve=()): s.b=[b'',b'',b'',b'']; s.h=[]; s.res=reserve     # reserve=(6,) keeps bank 6 free (clean copy of the screen for sprites)
     def add(s,name,data):
         for i in range(4):
-            if len(s.b[i])+len(data)<=16384:
+            if 4+i not in s.res and len(s.b[i])+len(data)<=(16384 if i<3 else 14464):
                 s.h.append(f'#define {name}_B {4+i}\n#define {name}_A ((const u8*)0x{0x4000+len(s.b[i]):04X})'); s.b[i]+=bytes(data); return
         raise SystemExit('extra 64K is full')
     def write(s,base,header='banks.h'):
         open(header,'w').write('\n'.join(s.h)+'\n'); n=0
         for i in range(4):
             f=f'{base}.b{4+i}'
-            if s.b[i]: open(f,'wb').write(s.b[i]); n+=1
+            if s.b[i] or any(s.b[i:]): open(f,'wb').write(s.b[i] or b'\0'); n+=1   # empty bank in between: 1 byte, so the numbers stay right
             elif os.path.exists(f): os.remove(f)
         print('banks:',[len(x) for x in s.b if x])
 def nearpen(pal,ink): return int(near(INK[ink],pal))
-def titlepic(im,h=136,bank=None,dither=36,prev=None,name='title',**k):
-    """picture for pic(): top 17 rows in mode 0, rest black -> C arrays name_z (ZX0) and name_ink"""
-    i,p=fit(im,0,h=h,dither=dither,fixed=(0,),**k); s=np.zeros((200,160),int); s[:h]=i; p=(p+[0]*16)[:16]
+def titlepic(im,h=136,bank=None,dither=36,prev=None,name='title',post=None,**k):
+    """picture for pic(): top 17 rows in mode 0, rest black -> C arrays name_z (ZX0) and name_ink
+    post(index array, inks) -> index array: draw on the finished picture (sharp text)"""
+    i,p=fit(im,0,h=h,dither=dither,fixed=(0,),**k); i=post(np.array(i),p) if post else i; s=np.zeros((200,160),int); s[:h]=i; p=(p+[0]*16)[:16]
     if prev: preview(s,p,0,prev)
     z=zx0(screen(s,0)); print(name,len(z),'bytes')
     if bank: bank.add(name.upper()+'_Z',z); return c_array(name+'_ink',bytes(p+[0]))
