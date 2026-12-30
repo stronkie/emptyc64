@@ -1,5 +1,7 @@
 # Stronkie Soft CPC 6128 toolkit
 
+**Moved (30 December 2026): the CPC toolkit now has its own repo, `stronkie/cpctoolkit`. Use and improve it there. This folder is the old copy, kept so older build scripts go on working.**
+
 Everything a new chat needs to make, build and test an Amstrad CPC 6128 game (or a CPC port of an Amiga / C64 game)
 for Mark Stronks / Stronkie Soft. Nothing has to be downloaded or worked out again.
 

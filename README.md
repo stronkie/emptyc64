@@ -63,4 +63,4 @@ push, and refresh `c64-toolkit.zip` in `Downloads\Stronkie Soft\Tools for Claude
 
 ## Amstrad CPC 6128
 
-The toolkit for CPC 6128 games (with its own Stronkie Soft intro) is in the folder `CPC6128/`: start with `CPC6128/README.md`.
+The toolkit for CPC 6128 games has its own repo now: `stronkie/cpctoolkit` (the folder `CPC6128/` here is the old copy). The MSX2 toolkit is `stronkie/msxtoolkit`.
